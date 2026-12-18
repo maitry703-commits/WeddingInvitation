@@ -25,7 +25,7 @@ openButton.addEventListener("click", function () {
 
 // Wedding date: 20 December 2026, 10 AM
 
-const weddingDate = new Date("December 20, 2026 10:00:00").getTime();
+const weddingDate = new Date("January 26, 2027 10:00:00").getTime();
 
 function updateCountdown() {
 
