@@ -5,549 +5,510 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     font-family: 'Poppins', sans-serif;
-    color: #49352f;
-    background: #fffaf5;
-}
-
-:root {
-    --gold: #b58b54;
-    --dark: #49352f;
-    --cream: #fffaf5;
-    --pink: #f5e5dc;
+    background: #fff5ed;
+    color: #642536;
+    overflow-x: hidden;
 }
 
 .hidden {
     display: none;
 }
 
-/* HERO */
+/* OPENING GATE */
 
 .hero {
-    min-height: 100vh;
-    background:
-        linear-gradient(rgba(30,20,15,.35), rgba(30,20,15,.5)),
-        url("https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-
-    background-size: cover;
-    background-position: center;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    position: relative;
-    color: white;
-    padding: 30px;
+    background: url("images/download\ \(1\).jpeg") center/cover no-repeat;
 }
 
-.hero-content {
-    position: relative;
-    z-index: 2;
-    animation: fadeUp 1.5s ease;
-}
-
-.small-title {
-    letter-spacing: 5px;
-    font-size: 12px;
-    margin-bottom: 25px;
-}
-
-.flower {
-    color: var(--gold);
-    font-size: 45px;
-    margin: 15px;
-}
-
-.hero h1 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(65px, 10vw, 115px);
-    font-weight: 400;
-}
-
-.hero h1 span,
-.couple-name span {
-    color: #e5bd8a;
-}
-
-.hero-date {
-    letter-spacing: 4px;
-    margin: 20px 0 35px;
-}
-
-.open-btn {
-    background: var(--gold);
-    color: white;
-    border: none;
-    padding: 16px 30px;
-    border-radius: 30px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.open-btn:hover {
-    background: #8f693d;
-    transform: translateY(-4px);
-}
-
-.open-btn i {
-    margin-left: 8px;
-}
-
-.scroll-text {
+.gate-background {
     position: absolute;
-    bottom: 25px;
-    font-size: 10px;
+    inset: 0;
+    background: linear-gradient(
+        rgba(40, 10, 15, .35),
+        rgba(40, 10, 15, .45)
+    );
+}
+
+.gate {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #7c2930,
+            #c18a45 8px,
+            #69202c 16px
+        );
+    border: 8px solid #e7bb6c;
+    box-shadow: inset 0 0 30px #3d101b;
+    transition: transform 2s ease-in-out;
+}
+
+.gate-left {
+    left: 0;
+    transform-origin: left;
+    border-right: 5px solid #f8d58d;
+}
+
+.gate-right {
+    right: 0;
+    transform-origin: right;
+    border-left: 5px solid #f8d58d;
+}
+
+.gate-design {
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    right: 10%;
+    bottom: 15%;
+    border: 3px double #f5d18a;
+    border-radius: 100px 100px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    color: #ffe6a9;
+    font-size: 45px;
+    background: repeating-radial-gradient(
+        circle,
+        transparent 0 12px,
+        rgba(255,220,150,.12) 13px 15px
+    );
+}
+
+.gate-pattern {
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+.gate-open .gate-left {
+    transform: translateX(-105%);
+}
+
+.gate-open .gate-right {
+    transform: translateX(105%);
+}
+
+/* WELCOME CARD */
+
+.welcome-card {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    color: #fff4d7;
+    padding: 35px;
+    max-width: 500px;
+    width: 90%;
+    background: rgba(70, 17, 30, .85);
+    border: 2px solid #e7bb6c;
+    border-radius: 15px;
+    box-shadow: 0 0 40px #e5b56b;
+}
+
+.welcome-card p {
+    font-size: 13px;
     letter-spacing: 3px;
 }
 
-.scroll-text i {
-    display: block;
-    margin-top: 10px;
+.welcome-card h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 8vw, 75px);
+    color: #f4cd86;
+    margin: 15px 0;
 }
 
-/* MUSIC */
+.welcome-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
 
-.music-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 100;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: white;
+.welcome-card button {
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: #d7a34f;
     border: none;
+    color: #551a29;
+    border-radius: 30px;
     cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.welcome-card button:hover {
+    background: #fff0cb;
+    transform: scale(1.06);
+}
+
+/* MAIN HERO */
+
+.main-hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(rgba(60,10,25,.35), rgba(60,10,25,.5)),
+        url("images/download.jpeg") center/cover no-repeat;
+    padding: 50px 20px;
+}
+
+.hero-overlay {
+    color: white;
+    width: 100%;
+    padding: 50px 20px;
+    background: rgba(76, 15, 31, .3);
+    border: 2px solid rgba(255,220,160,.7);
+}
+
+.small-title {
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.main-hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 9vw, 100px);
+    margin: 20px 0;
+    color: #ffe4ac;
+}
+
+.main-hero h1 span {
+    color: #ffcc76;
+}
+
+.main-hero h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+}
+
+.wedding-date {
+    font-size: 25px;
+    margin: 20px 0;
 }
 
 /* COMMON SECTION */
 
-.section {
-    padding: 90px 8%;
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 6vw, 55px);
+    color: #8d2e43;
     text-align: center;
 }
 
-.subtitle {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-.section h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 500;
-    margin-bottom: 35px;
-}
-
-.description {
-    max-width: 650px;
-    line-height: 2;
-    margin: 25px auto;
-    color: #78645a;
-}
-
-.script-heading {
-    font-family: 'Great Vibes', cursive;
-    font-size: 55px;
-    color: var(--gold);
-}
-
-.decorative-line {
-    color: var(--gold);
-    margin: 25px;
-}
-
-.couple-name {
-    font-family: 'Great Vibes', cursive;
-    font-size: 65px;
-    margin-top: 25px;
-}
-
-.date-text {
-    letter-spacing: 4px;
-    margin-top: 15px;
-    font-size: 12px;
+.flower-divider {
+    color: #d59a46;
+    font-size: 28px;
+    text-align: center;
+    margin: 20px;
 }
 
 /* COUNTDOWN */
 
 .countdown-section {
-    background: #f5e8dc;
+    text-align: center;
+    padding: 65px 20px;
+    background: #fff3e8;
 }
 
 .countdown {
     display: flex;
     justify-content: center;
-    gap: 25px;
     flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
 }
 
 .time-box {
-    background: white;
     width: 115px;
-    padding: 25px 10px;
-    border-radius: 8px;
-    box-shadow: 0 5px 20px #0000000d;
+    padding: 20px 10px;
+    background: #812d42;
+    color: #ffe8c0;
+    border: 2px solid #d9a64e;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #d9b8a8;
 }
 
 .time-box span {
-    font-family: 'Playfair Display', serif;
     font-size: 35px;
-    color: var(--gold);
+    font-weight: 600;
 }
 
 .time-box p {
-    font-size: 12px;
-    margin-top: 8px;
+    font-size: 14px;
 }
 
-/* COUPLE */
+/* INVITATION MESSAGE */
 
-.couple-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 45px;
-    flex-wrap: wrap;
+.invitation-message {
+    padding: 75px 20px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(255,246,235,.88), rgba(255,246,235,.9)),
+        url("images/download.jpeg") center/cover;
 }
 
-.person-card {
-    width: 260px;
+.invitation-message > p:not(.small-title) {
+    max-width: 650px;
+    line-height: 2;
+    margin: 20px auto;
 }
 
-.person-card img {
-    width: 230px;
-    height: 290px;
+.script-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #9a384e;
+    margin-top: 25px;
+}
+
+/* EVENTS */
+
+.events-section {
+    padding: 75px 5%;
+    background: #f7ead9;
+}
+
+.subtitle {
+    text-align: center;
+    margin: 15px 0 40px;
+}
+
+.events-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.event-card {
+    overflow: hidden;
+    border-radius: 18px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 8px 25px rgba(70,20,30,.15);
+    transition: .4s;
+    border: 2px solid #dfb76d;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+}
+
+.event-card img {
+    width: 100%;
+    height: 260px;
     object-fit: cover;
-    border-radius: 150px 150px 10px 10px;
-    border: 5px solid white;
-    box-shadow: 0 5px 20px #00000015;
 }
 
-.person-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
+.event-content {
+    padding: 25px 15px;
+}
+
+.event-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.event-content h3 {
     margin-top: 20px;
 }
 
-.person-card p {
-    color: var(--gold);
-    margin-top: 8px;
+.event-content p {
+    margin: 10px 0;
+    font-size: 14px;
 }
 
-.heart-icon {
-    color: #bd7777;
-    font-size: 35px;
+.event-content span {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.social-line {
-    color: var(--gold);
-    margin-top: 10px;
+/* MEHNDI THEME */
+
+.mehndi {
+    background: #eff5dc;
+    border-color: #7b963c;
 }
 
-/* STORY */
-
-.story-section {
-    background: #f8eee6;
+.mehndi .event-content h2 {
+    color: #58752c;
 }
 
-.story-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    max-width: 950px;
-    margin: auto;
-    text-align: left;
+/* SANGEET THEME */
+
+.sangeet {
+    background: #f2e5ff;
+    border-color: #9560ae;
 }
 
-.story-image,
-.story-text {
-    flex: 1;
+.sangeet .event-content h2 {
+    color: #702e92;
 }
 
-.story-image img {
-    width: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    border-radius: 8px;
+/* WEDDING THEME */
+
+.wedding {
+    background: #fff0e7;
+    border-color: #b87c36;
 }
 
-.story-text h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    margin-bottom: 20px;
-}
-
-.story-text p {
-    line-height: 2;
-    margin-bottom: 15px;
-    color: #78645a;
+.wedding .event-content h2 {
+    color: #9c263c;
 }
 
 /* GALLERY */
 
+.gallery-section {
+    padding: 75px 5%;
+    text-align: center;
+    background: #fff6ee;
+}
+
 .gallery-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    max-width: 850px;
-    margin: auto;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 40px auto 0;
 }
 
 .gallery-container img {
     width: 100%;
     height: 280px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 15px;
+    border: 4px solid #d6aa69;
+    cursor: pointer;
     transition: .4s;
 }
 
 .gallery-container img:hover {
-    transform: scale(1.03);
-}
-
-/* EVENTS */
-
-.events-section {
-    background: #f5e8dc;
-}
-
-.event-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.event-card {
-    background: white;
-    padding: 35px 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 25px #00000008;
-    transition: .3s;
-}
-
-.event-card:hover {
-    transform: translateY(-8px);
-}
-
-.event-icon {
-    font-size: 35px;
-    color: var(--gold);
-    margin-bottom: 20px;
-}
-
-.event-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.event-card p {
-    font-size: 13px;
-    margin: 10px 0;
-    color: #78645a;
+    transform: scale(1.04);
 }
 
 /* VENUE */
 
-.venue-card {
-    max-width: 550px;
-    margin: auto;
-    padding: 45px 20px;
-    background: white;
-    box-shadow: 0 5px 30px #0000000d;
-    border-radius: 10px;
+.venue-section {
+    padding: 70px 20px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(72,15,29,.8), rgba(72,15,29,.8)),
+        url("images/download.jpeg") center/cover;
 }
 
-.venue-card > i {
+.venue-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px 20px;
+    border: 2px solid #e4bd78;
+    color: #fff0d0;
+}
+
+.venue-card i {
     font-size: 40px;
-    color: var(--gold);
-    margin-bottom: 20px;
+    color: #e7bb6c;
+}
+
+.venue-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    margin: 15px;
 }
 
 .venue-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.venue-card p {
-    color: #78645a;
-    margin-bottom: 30px;
-}
-
-.direction-btn,
-.blessing-btn {
-    display: inline-block;
-    text-decoration: none;
-    background: var(--gold);
-    color: white;
-    padding: 14px 25px;
-    border-radius: 30px;
-    transition: .3s;
-}
-
-.direction-btn:hover,
-.blessing-btn:hover {
-    background: #8f693d;
-    transform: translateY(-3px);
-}
-
-/* BLESSINGS */
-
-.blessing-section {
-    position: relative;
-    background:
-        url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
-    color: white;
-    padding: 120px 8%;
-}
-
-.blessing-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(35, 20, 15, .7);
-}
-
-.blessing-content {
-    position: relative;
-    max-width: 700px;
-    margin: auto;
-}
-
-.blessing-content h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    margin: 20px 0;
-}
-
-.blessing-content p:not(.subtitle) {
-    line-height: 2;
-    margin-bottom: 30px;
+    margin: 20px;
 }
 
 /* FOOTER */
 
-.footer {
+footer {
     text-align: center;
-    padding: 65px 20px;
-    background: #f5e8dc;
+    padding: 45px 20px;
+    background: #601d30;
+    color: #ffe8c1;
 }
 
-.footer h2 {
+footer h2 {
     font-family: 'Great Vibes', cursive;
-    font-size: 55px;
-    color: var(--gold);
+    font-size: 50px;
+    color: #e8c17b;
     margin: 15px;
 }
 
-.footer p {
-    max-width: 500px;
-    margin: 15px auto;
-    line-height: 1.8;
+/* MUSIC BUTTON */
+
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 20;
+    height: 55px;
+    width: 55px;
+    border-radius: 50%;
+    border: 2px solid #f3d18e;
+    background: #812d42;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #777;
 }
 
-.footer h3 {
-    font-family: 'Playfair Display', serif;
-    margin-top: 25px;
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .events-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
 }
 
-.footer-name {
-    font-size: 40px !important;
-}
+@media(max-width: 550px) {
 
-.copyright {
-    font-size: 12px;
-    color: #88766b;
-    margin-top: 35px !important;
-}
-
-/* ANIMATION */
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 768px) {
-
-    .section {
-        padding: 65px 6%;
-    }
-
-    .story-container {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .story-image,
-    .story-text {
-        width: 100%;
-    }
-
-    .event-container {
+    .events-container {
         grid-template-columns: 1fr;
     }
 
-    .couple-container {
-        gap: 30px;
+    .gallery-container {
+        grid-template-columns: 1fr;
     }
 
-    .heart-icon {
-        width: 100%;
-    }
-
-    .gallery-container img {
-        height: 180px;
+    .event-card img {
+        height: 240px;
     }
 
     .time-box {
         width: 95px;
     }
 
-    .blessing-content h2 {
-        font-size: 30px;
+    .main-hero {
+        min-height: 500px;
     }
 
-    .hero h1 {
-        font-size: 65px;
-    }
-}
-
-@media(max-width: 380px) {
-
-    .gallery-container {
-        grid-template-columns: 1fr;
+    .welcome-card {
+        padding: 25px 12px;
     }
 
-    .time-box {
-        width: 75px;
-    }
-
-    .time-box span {
-        font-size: 27px;
-    }
 }

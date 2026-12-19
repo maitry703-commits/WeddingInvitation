@@ -1,31 +1,37 @@
 
-// OPEN INVITATION
+/* OPEN GATE ANIMATION */
 
 const openButton = document.getElementById("openInvitation");
-
-const mainContent = document.getElementById("mainContent");
-
 const hero = document.getElementById("home");
+const mainContent = document.getElementById("mainContent");
 
 openButton.addEventListener("click", function () {
 
-    hero.style.display = "none";
+    hero.classList.add("gate-open");
 
-    mainContent.classList.remove("hidden");
+    setTimeout(function () {
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+        hero.style.display = "none";
+
+        mainContent.classList.remove("hidden");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 2000);
 
 });
 
 
-// COUNTDOWN TIMER
+/* COUNTDOWN TIMER */
 
-// Wedding date: 20 December 2026, 10 AM
+// Wedding date: 26 January 2027, 10 AM
 
-const weddingDate = new Date("January 26, 2027 10:00:00").getTime();
+const weddingDate = new Date(
+    "January 26, 2027 10:00:00"
+).getTime();
 
 function updateCountdown() {
 
@@ -36,15 +42,11 @@ function updateCountdown() {
     if (difference <= 0) {
 
         document.getElementById("days").innerText = "00";
-
         document.getElementById("hours").innerText = "00";
-
         document.getElementById("minutes").innerText = "00";
-
         document.getElementById("seconds").innerText = "00";
 
         return;
-
     }
 
     const days = Math.floor(
@@ -66,11 +68,8 @@ function updateCountdown() {
     );
 
     document.getElementById("days").innerText = days;
-
     document.getElementById("hours").innerText = hours;
-
     document.getElementById("minutes").innerText = minutes;
-
     document.getElementById("seconds").innerText = seconds;
 
 }
@@ -80,10 +79,9 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-// BACKGROUND MUSIC
+/* BACKGROUND MUSIC */
 
 const music = document.getElementById("weddingMusic");
-
 const musicButton = document.getElementById("musicBtn");
 
 let musicPlaying = false;
@@ -121,15 +119,13 @@ musicButton.addEventListener("click", function () {
 });
 
 
-// GALLERY IMAGE CLICK
+/* GALLERY IMAGE CLICK */
 
 const galleryImages = document.querySelectorAll(
     ".gallery-container img"
 );
 
 galleryImages.forEach(function (img) {
-
-    img.style.cursor = "pointer";
 
     img.addEventListener("click", function () {
 
