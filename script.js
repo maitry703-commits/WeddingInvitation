@@ -1,17 +1,17 @@
 
-/* OPEN GATE ANIMATION */
+// OPEN INVITATION
 
 const openButton = document.getElementById("openInvitation");
-const hero = document.getElementById("home");
 const mainContent = document.getElementById("mainContent");
 
 openButton.addEventListener("click", function () {
 
-    hero.classList.add("gate-open");
+    document.querySelector(".gate-left").classList.add("open-left");
+    document.querySelector(".gate-right").classList.add("open-right");
 
     setTimeout(function () {
 
-        hero.style.display = "none";
+        document.getElementById("home").style.display = "none";
 
         mainContent.classList.remove("hidden");
 
@@ -20,18 +20,45 @@ openButton.addEventListener("click", function () {
             behavior: "smooth"
         });
 
-    }, 2000);
+        // Try to play music
+        weddingMusic.play().then(() => {
+            musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        }).catch(() => {
+            musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+        });
+
+    }, 1800);
 
 });
 
 
-/* COUNTDOWN TIMER */
+// WEDDING MUSIC
 
-// Wedding date: 26 January 2027, 10 AM
+const weddingMusic = document.getElementById("weddingMusic");
+const musicBtn = document.getElementById("musicBtn");
 
-const weddingDate = new Date(
-    "January 26, 2027 10:00:00"
-).getTime();
+musicBtn.addEventListener("click", function () {
+
+    if (weddingMusic.paused) {
+
+        weddingMusic.play();
+
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+
+    } else {
+
+        weddingMusic.pause();
+
+        musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+
+    }
+
+});
+
+
+// COUNTDOWN
+
+const weddingDate = new Date("January 26, 2027 10:00:00").getTime();
 
 function updateCountdown() {
 
@@ -49,9 +76,7 @@ function updateCountdown() {
         return;
     }
 
-    const days = Math.floor(
-        difference / (1000 * 60 * 60 * 24)
-    );
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
 
     const hours = Math.floor(
         (difference % (1000 * 60 * 60 * 24)) /
@@ -67,10 +92,13 @@ function updateCountdown() {
         (difference % (1000 * 60)) / 1000
     );
 
-    document.getElementById("days").innerText = days;
-    document.getElementById("hours").innerText = hours;
-    document.getElementById("minutes").innerText = minutes;
-    document.getElementById("seconds").innerText = seconds;
+    document.getElementById("days").innerText = String(days).padStart(2, "0");
+
+    document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
 
 }
 
@@ -79,58 +107,64 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-/* BACKGROUND MUSIC */
+// GIVE YOUR BLESSINGS
 
-const music = document.getElementById("weddingMusic");
-const musicButton = document.getElementById("musicBtn");
+const blessingBtn = document.getElementById("blessingBtn");
 
-let musicPlaying = false;
+const thankYouOverlay = document.getElementById("thankYouOverlay");
 
-musicButton.addEventListener("click", function () {
+const closeThankYou = document.getElementById("closeThankYou");
 
-    if (musicPlaying) {
+const backButton = document.getElementById("backButton");
 
-        music.pause();
 
-        musicButton.innerHTML =
-            '<i class="fa-solid fa-music"></i>';
+// OPEN THANK YOU CARD
 
-        musicPlaying = false;
+blessingBtn.addEventListener("click", function () {
 
-    } else {
+    thankYouOverlay.classList.add("show");
 
-        music.play()
-            .then(function () {
+    document.body.style.overflow = "hidden";
 
-                musicButton.innerHTML =
-                    '<i class="fa-solid fa-pause"></i>';
+});
 
-                musicPlaying = true;
 
-            })
-            .catch(function () {
+// CLOSE THANK YOU CARD
 
-                alert("Please add a valid music.mp3 file.");
+function closeCard() {
 
-            });
+    thankYouOverlay.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+closeThankYou.addEventListener("click", closeCard);
+
+backButton.addEventListener("click", closeCard);
+
+
+// CLOSE WHEN CLICKING OUTSIDE CARD
+
+thankYouOverlay.addEventListener("click", function (event) {
+
+    if (event.target === thankYouOverlay) {
+
+        closeCard();
 
     }
 
 });
 
 
-/* GALLERY IMAGE CLICK */
+// CLOSE WITH ESCAPE KEY
 
-const galleryImages = document.querySelectorAll(
-    ".gallery-container img"
-);
+document.addEventListener("keydown", function (event) {
 
-galleryImages.forEach(function (img) {
+    if (event.key === "Escape") {
 
-    img.addEventListener("click", function () {
+        closeCard();
 
-        window.open(img.src, "_blank");
-
-    });
+    }
 
 });
